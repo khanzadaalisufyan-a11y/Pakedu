@@ -1,0 +1,1 @@
+import"./chunk-KEIR6QF5-DIuki0u9.js";import{n as e,t}from"./chunk-MOZMSUNE-icxcFguj.js";export{e as createArchitectureServices};

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Badge removal: earliest possible point, before any JS loads -->
+    <style>
+      /* Medo platform badge */
+      [class*="medo"],[id*="medo"],[data-medo],
+      a[href*="medo"],
+      /* Lovable / GPTEngineer */
+      [class*="lovable"],[id*="lovable"],[data-lovable],
+      [class*="gptengineer"],[id*="gptengineer"],
+      a[href*="lovable.app"],a[href*="gptengineer.app"],
+      /* Generic branding */
+      [class*="watermark"],[id*="watermark"],
+      [class*="built-with"],[id*="built-with"],
+      [class*="powered-by"],[id*="powered-by"],
+      [class*="branding"],[id*="branding"],
+      [class*="badge-container"],[id*="badge-container"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        position: absolute !important;
+        clip: rect(0,0,0,0) !important;
+      }
+    </style>
+    <script>
+      // DOM تیار ہوتے ہی badge ہٹاؤ
+      (function() {
+        var selectors = [
+          '[class*="medo"],[id*="medo"],[data-medo]',
+          'a[href*="medo"]',
+          '[class*="lovable"],[id*="lovable"]',
+          '[class*="gptengineer"],[id*="gptengineer"]',
+          '[class*="watermark"],[class*="built-with"],[class*="powered-by"],[class*="branding"]'
+        ].join(',');
+        function remove() {
+          document.querySelectorAll(selectors).forEach(function(el) {
+            el.parentNode && el.parentNode.removeChild(el);
+          });
+        }
+        // ابھی چلاؤ
+        remove();
+        // DOM load پر چلاؤ
+        document.addEventListener('DOMContentLoaded', remove);
+        // ہر 200ms پر بھی چیک کرو (پہلے 20 سیکنڈ)
+        var iv = setInterval(remove, 200);
+        setTimeout(function() { clearInterval(iv); }, 20000);
+        // نئے nodes آنے پر فوری ہٹاؤ
+        var mo = new MutationObserver(remove);
+        document.addEventListener('DOMContentLoaded', function() {
+          mo.observe(document.body, { childList: true, subtree: true });
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CzwNG4T5.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CtYf1x5n.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
